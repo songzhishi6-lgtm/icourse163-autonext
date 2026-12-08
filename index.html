@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>中国大学慕课 · 手机后台自动刷课</title>
+  <title>慕课刷课助手 · 安卓安装包 / 电脑版</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -22,202 +22,92 @@
       background: #111827;
       border: 1px solid rgba(255, 255, 255, 0.1);
       border-radius: 22px;
-      padding: 24px 18px;
+      padding: 26px 18px;
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
     }
-    .title {
-      text-align: center;
-      font-size: 21px;
-      font-weight: 800;
-      margin-bottom: 5px;
-    }
-    .sub {
-      text-align: center;
-      font-size: 13px;
-      color: #94a3b8;
-      margin-bottom: 20px;
-    }
-    .step-label {
-      font-size: 12px;
-      font-weight: 700;
-      color: #6ee7b7;
-      margin-bottom: 7px;
-    }
+    .title { text-align: center; font-size: 22px; font-weight: 800; margin-bottom: 6px; }
+    .sub { text-align: center; font-size: 13px; color: #94a3b8; margin-bottom: 22px; }
     .btn {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 100%;
-      text-decoration: none;
-      border: 0;
-      border-radius: 14px;
-      font-size: 15px;
-      font-weight: 700;
-      padding: 14px 14px;
-      cursor: pointer;
-      transition: transform 0.12s ease;
-      margin-bottom: 14px;
+      display: flex; align-items: center; justify-content: center;
+      width: 100%; text-decoration: none; border: 0; border-radius: 14px;
+      font-size: 16px; font-weight: 700; padding: 15px 14px; cursor: pointer;
+      transition: transform 0.12s ease; margin-bottom: 14px;
     }
     .btn:active { transform: scale(0.98); }
+    .btn-green {
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #fff;
+      box-shadow: 0 8px 24px rgba(16, 185, 129, 0.38);
+    }
     .btn-blue {
       background: rgba(59, 130, 246, 0.18);
       border: 1px solid rgba(59, 130, 246, 0.45);
       color: #93c5fd;
     }
-    .btn-green {
-      background: linear-gradient(135deg, #10b981, #059669);
-      color: #fff;
-      box-shadow: 0 8px 22px rgba(16, 185, 129, 0.35);
-    }
     .btn-mooc {
       background: rgba(255, 255, 255, 0.09);
       border: 1px solid rgba(255, 255, 255, 0.22);
       color: #fff;
-      margin-bottom: 10px;
     }
-    .tip-warn {
-      padding: 11px 12px;
-      border-radius: 12px;
-      background: rgba(245, 158, 11, 0.12);
-      border: 1px solid rgba(245, 158, 11, 0.32);
-      font-size: 12px;
-      line-height: 1.6;
-      color: #fde68a;
-      margin-bottom: 12px;
-    }
-    .tip-warn b { color: #fff; }
+    .step-label { font-size: 12px; font-weight: 700; color: #6ee7b7; margin-bottom: 7px; }
     .note {
-      padding: 11px 12px;
-      border-radius: 12px;
+      padding: 12px; border-radius: 12px;
       background: rgba(255, 255, 255, 0.04);
-      font-size: 12px;
-      line-height: 1.65;
-      color: #cbd5e1;
+      font-size: 12px; line-height: 1.7; color: #cbd5e1;
     }
     .note b { color: #fff; }
     details {
-      margin-top: 14px;
+      margin-top: 16px;
       border-top: 1px solid rgba(255, 255, 255, 0.08);
       padding-top: 12px;
     }
     summary {
-      list-style: none;
-      text-align: center;
-      font-size: 12px;
-      color: #94a3b8;
-      cursor: pointer;
-      user-select: none;
+      list-style: none; text-align: center; font-size: 12px;
+      color: #94a3b8; cursor: pointer; user-select: none;
     }
     summary::-webkit-details-marker { display: none; }
-    .fallback-box {
-      margin-top: 10px;
-      padding: 12px;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.04);
-      font-size: 12px;
-      line-height: 1.65;
-      color: #cbd5e1;
-    }
-    .fallback-box b { color: #fff; }
-    .btn-mini {
-      display: block;
-      width: 100%;
-      margin-top: 10px;
-      padding: 11px;
-      border-radius: 10px;
-      border: 1px solid rgba(16, 185, 129, 0.5);
-      background: rgba(16, 185, 129, 0.16);
-      color: #6ee7b7;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .toast {
-      position: fixed;
-      left: 50%;
-      bottom: 24px;
-      transform: translateX(-50%);
-      background: #0f172a;
-      color: #fff;
-      border: 1px solid rgba(16, 185, 129, 0.55);
-      padding: 10px 18px;
-      border-radius: 999px;
-      font-size: 13px;
-      display: none;
-      z-index: 999;
-      white-space: nowrap;
-    }
+    .alt-box { margin-top: 12px; }
     .wechat-mask {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(2, 6, 23, 0.94);
-      z-index: 1000;
-      padding: 28px 20px;
-      text-align: right;
+      display: none; position: fixed; inset: 0;
+      background: rgba(2, 6, 23, 0.94); z-index: 1000;
+      padding: 28px 20px; text-align: right;
     }
     .wechat-mask .box {
-      text-align: left;
-      background: #111827;
+      text-align: left; background: #111827;
       border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 16px;
-      padding: 18px;
-      max-width: 320px;
-      margin: 12px 0 0 auto;
-      font-size: 14px;
-      line-height: 1.6;
+      border-radius: 16px; padding: 18px;
+      max-width: 320px; margin: 12px 0 0 auto; font-size: 14px; line-height: 1.6;
     }
     .wechat-mask button {
-      margin-top: 14px;
-      width: 100%;
-      padding: 11px;
-      border-radius: 10px;
-      border: 0;
-      background: #10b981;
-      color: #fff;
-      font-weight: 700;
+      margin-top: 14px; width: 100%; padding: 11px;
+      border-radius: 10px; border: 0; background: #10b981;
+      color: #fff; font-weight: 700;
     }
   </style>
 </head>
 <body>
   <div class="card">
-    <div class="title">中国大学慕课 · 自动刷课</div>
-    <div class="sub">v2.2.0 · 后台防暂停 · 自动下一节 · 1x~2x 倍速</div>
+    <div class="title">慕课刷课助手</div>
+    <div class="sub">v2.2.0 · 后台保活防暂停 · 自动下一节 · 1x~2x 倍速</div>
 
-    <!-- 手机端视图 -->
+    <!-- 手机端：直接下载安装包 -->
     <div id="mobileView" style="display:none;">
-      <div id="viaStep1">
-        <div class="step-label">第 1 步：下载 Via 浏览器（1.5MB，装好后用 Via 打开本链接）</div>
-        <a class="btn btn-blue" id="downloadViaBtn" href="https://viayoo.com/zh-cn/" target="_blank" rel="noopener">
-          📥 下载 Via 浏览器（同时复制本页链接）
-        </a>
-      </div>
-
-      <div class="step-label">第 2 步：在 Via 浏览器点此安装脚本</div>
-      <a class="btn btn-green" href="./icourse163-autonext.user.js">
-        ⚡ 一键安装刷课脚本
+      <a class="btn btn-green" href="./mooc-autonext.apk" download="慕课刷课助手.apk">
+        📦 一键下载安卓安装包（2.4MB）
       </a>
-
-      <div class="step-label">第 3 步：装完直接进慕课登录刷课</div>
-      <a class="btn btn-mooc" href="https://www.icourse163.org/" target="_blank" rel="noopener">
-        🎓 立即打开中国大学慕课
-      </a>
-
-      <div class="tip-warn">
-        <b>重要防坑：</b>进入慕课后如果提示「下载 App」或看不了完整课，点 Via 底部 <b>三横菜单 → 工具箱 → 切换「电脑版」</b>，即可和电脑一样完整播放、自动下一节！
-      </div>
 
       <div class="note">
-        <b>后台持续刷课：</b>手机设置 → 电池 → 后台耗电管理 → Via 开启<b>允许后台高耗电</b>，并在最近任务界面下拉 Via 卡片<b>加锁</b>即可切后台挂机。
+        <b>装好直接用，无需配任何插件：</b><br />
+        1. 点击上方下载安装包，iQOO/安卓安装时若提示未上架应用商店，点<b>「继续安装」</b>即可。<br />
+        2. 打开「慕课刷课助手」，直接登录中国大学慕课看课（默认电脑版网页，不弹下载官方 App）。<br />
+        3. 点一下右上角 <b>「🔋 防杀后台」</b> 允许后台运行，即可切微信或锁屏自动连播！
       </div>
 
       <details>
-        <summary>📱 不装 Via？点此看 iQOO 自带浏览器用法 ▾</summary>
-        <div class="fallback-box">
-          1. 点下方按钮复制启动代码。<br />
-          2. 在 iQOO 自带浏览器收藏任意网页，编辑该书签，把<b>网址</b>粘贴替换成刚复制的代码，名字改为「慕课刷课」。<br />
-          3. 在自带浏览器进慕课（建议设置里开「电脑版网页」），打开视频页后点一下书签「慕课刷课」即可弹出绿色悬浮球！
-          <button class="btn-mini" id="copyBookmarkBtn">🔖 一键复制自带浏览器书签代码</button>
+        <summary>🌐 不装 App？用浏览器脚本版点这里 ▾</summary>
+        <div class="alt-box">
+          <a class="btn btn-blue" href="https://viayoo.com/zh-cn/" target="_blank" rel="noopener">📥 下载 Via 浏览器（1.5MB）</a>
+          <a class="btn btn-mooc" href="./icourse163-autonext.user.js">⚡ 安装浏览器脚本 (.user.js)</a>
         </div>
       </details>
     </div>
@@ -234,14 +124,17 @@
         ⚡ 一键安装刷课脚本
       </a>
 
-      <div class="step-label">第 3 步（装完直接看课）</div>
+      <div class="step-label">第 3 步</div>
       <a class="btn btn-mooc" href="https://www.icourse163.org/" target="_blank" rel="noopener">
         🎓 立即打开中国大学慕课
       </a>
 
-      <div class="note">
-        <b>装好即用：</b>在 Edge 登录中国大学慕课看视频，右下角自动出现绿色悬浮球，切标签页或最小化窗口也能后台一直刷。
-      </div>
+      <details>
+        <summary>📱 下载安卓手机安装包 (.apk) ▾</summary>
+        <div class="alt-box">
+          <a class="btn btn-green" href="./mooc-autonext.apk" download="慕课刷课助手.apk">📦 下载 mooc-autonext.apk（2.4MB）</a>
+        </div>
+      </details>
     </div>
   </div>
 
@@ -249,65 +142,17 @@
     <div style="font-size:34px;">↗</div>
     <div class="box">
       <b>请点右上角「···」→「在浏览器打开」</b><br /><br />
-      微信/QQ 里不能直接安装，点「在浏览器打开」或用 Via 浏览器打开就能一键装好！
+      微信/QQ 里会拦截下载安装包，点「在浏览器打开」即可一键下载安装！
       <button onclick="document.getElementById('wechatMask').style.display='none'">知道了</button>
     </div>
   </div>
-
-  <div class="toast" id="toast"></div>
 
   <script>
     const ua = navigator.userAgent || '';
     const isMobile = /Android|iPhone|iPad|Mobile/i.test(ua);
     document.getElementById(isMobile ? 'mobileView' : 'pcView').style.display = 'block';
-
     if (/MicroMessenger|QQ\//i.test(ua)) {
       document.getElementById('wechatMask').style.display = 'block';
-    }
-
-    const scriptUrl = new URL('./icourse163-autonext.user.js', location.href).href;
-    const bookmarkCode = `javascript:(()=>{const s=document.createElement('script');s.src='${scriptUrl}?t='+Date.now();document.head.appendChild(s);})();`;
-
-    const showToast = (msg) => {
-      const el = document.getElementById('toast');
-      el.textContent = msg;
-      el.style.display = 'block';
-      clearTimeout(window.__t);
-      window.__t = setTimeout(() => { el.style.display = 'none'; }, 2600);
-    };
-
-    const copyText = (text, msg) => {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(() => showToast(msg)).catch(() => fallbackCopy(text, msg));
-      } else {
-        fallbackCopy(text, msg);
-      }
-    };
-
-    const fallbackCopy = (text, msg) => {
-      const ta = document.createElement('textarea');
-      ta.value = text;
-      ta.style.position = 'fixed';
-      ta.style.opacity = '0';
-      document.body.appendChild(ta);
-      ta.select();
-      document.execCommand('copy');
-      ta.remove();
-      showToast(msg);
-    };
-
-    const dlVia = document.getElementById('downloadViaBtn');
-    if (dlVia) {
-      dlVia.addEventListener('click', () => {
-        copyText(location.href, '✅ 已顺手复制本页链接，装好 Via 粘贴打开即可');
-      });
-    }
-
-    const bmBtn = document.getElementById('copyBookmarkBtn');
-    if (bmBtn) {
-      bmBtn.addEventListener('click', () => {
-        copyText(bookmarkCode, '✅ 已复制！粘贴到自带浏览器书签网址即可');
-      });
     }
   </script>
 </body>
