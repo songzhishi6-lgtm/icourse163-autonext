@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         中国大学慕课 · 后台自动刷课 + 自动下一节 + 倍速（安卓/电脑通用）
 // @namespace    local.icourse163.autonext
-// @version      2.1.0
+// @version      2.2.0
 // @description  支持后台/息屏持续运行防暂停，播完自动跳转下一节（平台连播优先，按钮+目录双兜底），内置 1x-2x 倍速与自动静音防拦截，适配安卓手机浏览器与电脑浏览器。
 // @author       Song
 // @match        https://www.icourse163.org/*
@@ -16,7 +16,7 @@
 (() => {
   'use strict';
 
-  const VERSION = '2.1.0';
+  const VERSION = '2.2.0';
   if (window.__icAutoNext?.installed) {
     if (window.__icAutoNext.toast) window.__icAutoNext.toast('自动刷课脚本已在运行');
     return;
@@ -216,7 +216,8 @@
     '下一单元', '继续下一节', '播放下一节',
   ];
   const NEXT_RE = new RegExp(`^(${NEXT_TEXTS.join('|')})$`);
-  const POPUP_CONTINUE_RE = /^(继续学习|继续播放|跳过|我知道了|关闭)$/;
+  const POPUP_CONTINUE_RE = /^(继续学习|继续播放|跳过|我知道了|关闭|继续网页观看|暂不下载|取消)$/;
+  const APP_GUIDE_RE = /(打开App|下载App|下载中国大学MOOC|在App内|前往App|打开客户端)/i;
   const RATES = [1, 1.25, 1.5, 1.75, 2];
   const bound = new WeakSet();
 
@@ -330,23 +331,32 @@
     return null;
   };
 
-  // 检测并关闭“继续学习/继续播放”提示弹窗
+  // 检测并关闭“继续学习/继续播放”提示弹窗，以及手机端“打开/下载 App”遮挡层
   const dismissBlockingPopup = () => {
     for (const d of collectDocs()) {
-      const candidates = d.querySelectorAll('button, a, [role="button"], .u-btn, [class*="btn"]');
+      const candidates = d.querySelectorAll('button, a, [role="button"], .u-btn, [class*="btn"], [class*="close"]');
       for (const el of candidates) {
         if (!visible(el)) continue;
         if (el.closest && el.closest('#__ic_autonext_root')) continue;
         const t = (el.textContent || '').replace(/\s+/g, '');
         if (POPUP_CONTINUE_RE.test(t)) {
-          const inModal = el.closest('[class*="modal"], [class*="dialog"], [class*="popup"], [class*="pop"], [class*="mask"], [class*="layer"]');
+          const inModal = el.closest('[class*="modal"], [class*="dialog"], [class*="popup"], [class*="pop"], [class*="mask"], [class*="layer"], [class*="guide"], [class*="download"]');
           if (inModal) {
             clickTarget(el).click();
-            toast(`已自动点击弹窗「${t}」`);
+            toast(`已自动关闭弹窗「${t}」`);
             return true;
           }
         }
       }
+      // 隐藏手机版慕课底部/全屏“下载 App”引导条，避免挡住播放器和按钮
+      d.querySelectorAll('[class*="download"], [class*="openApp"], [class*="open-app"], [class*="appGuide"], [class*="wake-app"]').forEach((box) => {
+        if (!visible(box)) return;
+        if (box.closest && box.closest('#__ic_autonext_root')) return;
+        const txt = (box.textContent || '').trim();
+        if (txt.length < 120 && APP_GUIDE_RE.test(txt) && !box.querySelector('video')) {
+          box.style.setProperty('display', 'none', 'important');
+        }
+      });
     }
     return false;
   };
