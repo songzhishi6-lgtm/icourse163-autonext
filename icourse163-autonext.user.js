@@ -9,6 +9,8 @@
 // @match        https://*.icourse163.org/*
 // @run-at       document-start
 // @grant        none
+// @downloadURL  https://songzhishi6-lgtm.github.io/icourse163-autonext/icourse163-autonext.user.js
+// @updateURL    https://songzhishi6-lgtm.github.io/icourse163-autonext/icourse163-autonext.user.js
 // ==/UserScript==
 
 (() => {
